@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7147ff">
+<meta name="description" content="Шахматная разминка: узнаём фигуры, смотрим ходы на доске, находим ошибки и повторяем правила.">
+<title>Шахматная разминка</title>
+<link rel="icon" href="assets/cburnett/w-knight.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=48"><link rel="stylesheet" href="linear-mate.css?v=48">
+<link rel="stylesheet" href="queen.css?v=48"></head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <a class="brand" href="#" id="brandHome" aria-label="Шахматная разминка — в меню"><span class="brand-mark"><img src="assets/cburnett/w-knight.svg" alt=""></span><span>Шахматная разминка</span></a>
+ <nav aria-label="Навигация"><button id="homeButton" class="quiet-button" hidden>← В меню</button><button id="guideButton" class="quiet-button">Памятка</button><button id="fullscreenButton" class="icon-button" aria-label="На весь экран" title="На весь экран">⛶</button><button type="button" id="lessonsButton" class="quiet-button lessons-button" aria-label="Уроки" aria-haspopup="dialog" aria-controls="lessonsMenu" aria-expanded="false"><span class="hamburger" aria-hidden="true"></span><span class="lessons-button-label">Уроки</span></button></nav>
+</header>
+<main>
+<section id="menuView" class="view menu-view" aria-labelledby="mainTitle">
+ <div class="menu-intro"><h1 id="mainTitle">Шахматы без скуки!</h1><p>Смотри на фигуру. Объясняй свой ход.</p></div>
+ <div class="game-menu">
+  <button class="menu-button trap" data-game="trap"><img src="assets/cburnett/w-queen.svg" alt=""><strong>Ловушка на внимательность</strong><span>Узнай фигуру. Не верь неверной подписи.</span></button>
+  <button class="menu-button move" data-game="move"><img src="assets/cburnett/w-knight.svg" alt=""><strong>Как я хожу?</strong><span>Сначала направление — потом ход на доске.</span></button>
+  <button class="menu-button challenge" data-game="challenge"><span class="menu-symbol" aria-hidden="true">?</span><strong>Можно так ходить?</strong><span>Посмотри на стрелку и найди ошибку.</span></button>
+  <button class="menu-button blitz" data-game="blitz"><img src="assets/cburnett/w-rook.svg" alt=""><strong>Супер-блиц</strong><span>Называй фигуры. Собери полный круг.</span></button>
+  <button class="menu-button reference" data-game="reference"><img src="assets/cburnett/w-pawn.svg" alt=""><strong>Памятка по фигурам</strong><span>Короткие правила и примеры на доске.</span></button>
+ </div>
+</section>
+<section id="introView" class="view intro-view" hidden aria-labelledby="introTitle">
+ <h1 id="introTitle"></h1><p id="introCopy" class="intro-copy"></p>
+ <div id="introCycle" class="cycle-strip" aria-label="Повторим названия фигур"></div>
+ <p id="introControls" class="intro-controls"></p>
+ <button id="beginSession" class="primary" data-action="begin-mode">Начать</button>
+</section>
+<section id="recognitionView" class="view recognition-view" hidden aria-labelledby="recognitionTitle">
+ <div class="recognition-heading"><h1 id="recognitionTitle"></h1><p id="recognitionInstruction"></p></div>
+ <div class="score-row" id="recognitionScore" aria-live="polite"></div>
+ <div class="recognition-stage"><img id="recognitionPiece" src="assets/cburnett/w-pawn.svg" alt=""></div>
+ <div class="recognition-answer"><h2 id="recognitionLabel" aria-live="polite"></h2></div>
+ <div id="recognitionActions" class="actions"></div>
+</section>
+<section id="boardView" class="view board-view" hidden aria-labelledby="lessonTitle">
+ <div id="referenceTabs" class="piece-tabs" aria-label="Выберите фигуру" hidden></div>
+ <div class="lesson-topline"><span id="roundInfo"></span><span>Белые ходят вверх ↑</span></div>
+ <div class="lesson-layout">
+  <div class="board-column"><div id="boardHost" class="board-host"></div><p class="board-caption" id="boardCaption"></p></div>
+  <aside class="lesson-panel">
+   <div id="lessonSteps" class="lesson-steps" aria-label="Этап показа"></div>
+   <h1 id="lessonTitle"></h1><p id="lessonPrompt" class="lesson-prompt"></p>
+   <ul id="referenceRules" class="reference-rules" hidden></ul>
+   <div id="lessonFeedback" class="feedback" aria-live="polite" hidden></div>
+   <div id="lessonActions" class="actions"></div>
+   <p id="generalRule" class="general-rule" hidden>На свою фигуру вставать нельзя. При взятии снимаем фигуру соперника с конечной клетки.</p>
+  </aside>
+ </div>
+</section>
+<section id="resultView" class="view result-view" hidden aria-labelledby="resultTitle">
+ <img src="assets/cburnett/w-king.svg" alt="" class="result-piece"><h1 id="resultTitle">Круг пройден!</h1><p id="resultScore" class="result-score"></p><p id="resultCopy"></p><div class="actions"><button class="primary" id="playAgain">Ещё 12 заданий</button><button class="quiet-button" id="resultHome">В меню</button></div>
+</section>
+<section id="linearIntroView" class="view linear-task" hidden aria-labelledby="linearIntroTitle">
+ <div class="linear-task-top"><strong>Занятие 2 · Линейный мат</strong><button class="quiet-button" id="lShare">Ссылка родителям</button></div>
+ <p hidden id="lUrl" role="status"></p>
+ <div class="lesson-layout">
+  <div class="board-column"><div id="ladderArt" class="board-host linear-board"></div><p class="board-caption">Зелёная стрелка показывает ход. Голубая полоса — границу, которую держит ладья.</p></div>
+  <aside class="lesson-panel" aria-live="polite">
+   <p class="linear-level" id="ladderStep"></p>
+   <h1 id="linearIntroTitle" tabindex="-1"></h1><p class="lesson-prompt" id="ladderText"></p>
+   <div class="actions"><button class="primary" id="linearBegin">Показать ход</button><button class="quiet-button" id="ladderBack">Назад</button><button class="quiet-button" id="ladderRestart">Повторить показ</button><button class="quiet-button" data-linear-screen="bank">Банк задач</button></div>
+  </aside>
+ </div>
+</section>
+<section id="linearBankView" class="view intro-view linear-intro" hidden aria-labelledby="linearBankTitle">
+ <h1 id="linearBankTitle" tabindex="-1">Банк задач</h1>
+ <p class="intro-copy">Выберите тему. Знакомые позиции вернутся, когда закончатся новые в подборке.</p>
+ <div class="linear-bank">
+  <button type="button" data-linear-practice="warmup"><img src="assets/cburnett/w-queen.svg" alt="" width="43" height="43"><span><strong>Мат в один ход</strong><small id="linearWarmupCount">Задачи Lichess</small></span></button>
+  <button type="button" data-linear-practice="quiz"><img src="assets/cburnett/b-king.svg" alt="" width="43" height="43"><span><strong>Шах, мат или пат</strong><small id="linearQuizCount"></small></span></button>
+  <button type="button" data-linear-practice="ladder"><img src="assets/cburnett/w-rook.svg" alt="" width="43" height="43"><span><strong>Линейный мат</strong><small id="linearLadderCount"></small></span></button>
+ </div>
+ <div class="actions"><button type="button" class="quiet-button" data-linear-screen="lesson">К занятию 2</button></div>
+</section>
+<section id="linearTaskView" class="view board-view linear-task" hidden aria-labelledby="linearTaskTitle">
+ <div class="linear-task-top">
+  <ol class="linear-stages" id="linearStages" aria-label="Этапы занятия"></ol>
+  <p id="linearCounter" class="linear-counter"></p>
+ </div>
+ <div class="lesson-layout">
+  <div class="board-column">
+   <div class="lesson-topline linear-turn" id="linearTurn" aria-live="polite"></div>
+   <div class="board-host linear-board">
+    <div class="linear-board-art" id="linearBoard"></div>
+    <div class="linear-squares" id="linearSquares" role="group" aria-label="Клетки шахматной доски"></div>
+   </div>
+   <p class="board-caption" id="linearBoardCaption"></p>
+  </div>
+  <aside class="lesson-panel linear-task-panel">
+   <p id="linearTaskStage" class="linear-level"></p>
+   <h1 id="linearTaskTitle" tabindex="-1"></h1>
+   <p class="lesson-prompt" id="linearPrompt"></p>
+   <div class="actions linear-answers" id="linearChoices" hidden>
+    <button type="button" class="answer-button" data-linear-answer="mate">Мат <kbd>1</kbd></button>
+    <button type="button" class="answer-button" data-linear-answer="stalemate">Пат <kbd>2</kbd></button>
+    <button type="button" class="answer-button" data-linear-answer="check">Шах <kbd>3</kbd></button>
+   </div>
+   <div class="feedback" id="linearFeedback" role="status" aria-live="polite" aria-atomic="true" hidden><strong id="linearFeedbackTitle"></strong><span id="linearFeedbackCopy"></span></div>
+   <div class="actions linear-control-row">
+    <button type="button" class="primary next" id="linearNext" hidden>Следующая задача</button>
+    <button type="button" class="quiet-button" id="linearHint">Подсказка</button>
+    <button type="button" class="quiet-button" id="linearUndo" hidden>Вернуть ход</button>
+    <button type="button" class="quiet-button linear-skip" id="linearSkip">Пропустить</button>
+   </div>
+   <a class="linear-source" id="linearSource" target="_blank" rel="noreferrer" hidden>Посмотреть задачу на Lichess</a>
+  </aside>
+ </div>
+</section>
+<section id="linearResultView" class="view result-view linear-result" hidden aria-labelledby="linearResultTitle">
+ <img src="assets/cburnett/w-rook.svg" alt="" class="result-piece"><h1 id="linearResultTitle" tabindex="-1">Занятие пройдено!</h1>
+ <p class="result-score" id="linearResultScore"></p>
+ <ul class="linear-result-list" id="linearResultList"></ul>
+ <p id="linearResultCopy"></p>
+ <div class="actions"><button type="button" class="primary" id="linearReplay">Новая подборка</button><button type="button" class="quiet-button" data-linear-screen="bank">Банк задач</button></div>
+</section>
+
+<section class="view" id="queenView" hidden aria-label="Мат ферзём и королём">
+ <div id="qBoard" class="board-host">
+  <div class="linear-board-art" id="qArt"></div>
+  <div class="linear-squares" id="qSquares" hidden></div>
+ </div>
+ <aside id="qPanel" aria-live="polite">
+  <div id="qHead">
+   <div id="qTurn"><img src="assets/cburnett/w-king.svg" alt="">Вы ходите за белых</div>
+   <div id="qStage"></div>
+   <div id="qTrack" aria-hidden="true"></div>
+   <h1 id="qTitle"></h1>
+  </div>
+  <div id="qFoot"><p id="qText"></p><div id="qActions"></div></div>
+ </aside>
+</section>
+</main>
+</div>
+<dialog id="lessonsMenu" class="lessons-menu" aria-labelledby="lessonsMenuTitle">
+ <div class="lessons-menu-heading"><h2 id="lessonsMenuTitle">Уроки</h2><button type="button" class="icon-button" id="lessonsClose" aria-label="Закрыть уроки" autofocus>×</button></div>
+ <div class="linear-bank lessons-list">
+<button id="qOpen"><img src="assets/cburnett/w-queen.svg" width="43" height="43" alt=""><span><strong>Мат ферзём и королём</strong><small>Занятие 3 · 2 показа и 15 задач</small></span></button>
+  <button type="button" data-linear-screen="lesson"><img src="assets/cburnett/w-rook.svg" alt="" width="43" height="43"><span><strong>Линейный мат</strong><small>Занятие 2 · около 15 минут</small></span></button>
+  <button type="button" data-linear-screen="bank"><img src="assets/cburnett/w-knight.svg" alt="" width="43" height="43"><span><strong>Банк задач</strong><small>Играть по темам</small></span></button>
+ </div>
+ <div id="qParent"><button class="quiet-button" id="qShare">Ссылка родителям</button><p hidden id="qUrl" role="status"></p></div>
+</dialog>
+<script src="core.js?v=48"></script><script src="content.js?v=48"></script><script src="board.js?v=48"></script>
+<script src="vendor/chess.js?v=48"></script><script src="lesson-mates.js?v=48"></script><script src="lesson-endgames.js?v=48"></script><script src="lesson-rules.js?v=48"></script><script src="theory.js?v=48"></script><script src="drag.js?v=48"></script><script src="linear-mate.js?v=48"></script><script src="queen-data.js?v=48"></script><script src="queen-rules.js?v=48"></script><script src="queen-method.js?v=48"></script><script src="queen.js?v=48"></script><script src="app.js?v=48"></script>
+</body></html>
+
+
+
+
